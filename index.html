@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Helix Platform Stakeholders</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.5;
+            color: #2c3e50;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, #a8e6cf 0%, #88d8c0 100%);
+            padding: 60px 40px;
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(45deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+            border-radius: 50%;
+            transform: rotate(45deg);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            color: #34495e;
+            max-width: 600px;
+            font-weight: 400;
+        }
+        
+        .content {
+            padding: 50px 40px;
+        }
+        
+        .stakeholders-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .stakeholder-card {
+            background: #f8f9fa;
+            border-radius: 16px;
+            padding: 30px;
+            border: 1px solid #e9ecef;
+            position: relative;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .stakeholder-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stakeholder-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 16px 16px 0 0;
+        }
+        
+        .stakeholder-name {
+            font-size: 24px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+        
+        .stakeholder-type {
+            font-size: 14px;
+            color: #6c757d;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 24px;
+            font-weight: 500;
+        }
+        
+        .section {
+            margin-bottom: 20px;
+        }
+        
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #495057;
+            margin-bottom: 12px;
+        }
+        
+        .section ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .section li {
+            font-size: 14px;
+            color: #495057;
+            margin-bottom: 6px;
+            padding-left: 16px;
+            position: relative;
+            line-height: 1.4;
+        }
+        
+        .section li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        
+        .insights {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 40px;
+            border-radius: 20px;
+            margin: 40px 0;
+            border: 1px solid #dee2e6;
+        }
+        
+        .insights-title {
+            font-size: 28px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+        
+        .insight-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        
+        .insight-item {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        .insight-title {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+        
+        .insight-desc {
+            color: #6c757d;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        .priorities {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid #e9ecef;
+        }
+        
+        .priorities-title {
+            font-size: 28px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .priority-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .priority-item {
+            padding: 20px 0;
+            border-bottom: 1px solid #f1f3f4;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .priority-item:last-child {
+            border-bottom: none;
+        }
+        
+        .priority-name {
+            font-weight: 500;
+            color: #2c3e50;
+            font-size: 16px;
+        }
+        
+        .priority-impact {
+            font-size: 12px;
+            padding: 6px 12px;
+            border-radius: 16px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .high { 
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%); 
+            color: #721c24; 
+        }
+        
+        .medium { 
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); 
+            color: #8b4513; 
+        }
+        
+        .network-bg {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 120px;
+            height: 120px;
+            opacity: 0.1;
+            background-image: radial-gradient(circle at 20% 80%, #667eea 0%, transparent 50%),
+                            radial-gradient(circle at 80% 20%, #764ba2 0%, transparent 50%),
+                            radial-gradient(circle at 40% 40%, #88d8c0 0%, transparent 50%);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hero">
+            <div class="hero-content">
+                <h1>Helix Platform<br>Stakeholder Analysis</h1>
+                <p>Mapping key stakeholder groups and requirements for the Helix Exome+ data platform</p>
+            </div>
+            <div class="network-bg"></div>
+        </div>
+
+        <div class="content">
+            <div class="stakeholders-grid">
+                <div class="stakeholder-card">
+                    <div class="stakeholder-name">Non-Technical Healthcare Users</div>
+                    <div class="stakeholder-type">Emerging Customer Segment</div>
+                    
+                    <div class="section">
+                        <div class="section-title">Core Needs</div>
+                        <ul>
+                            <li>Plain-language genetic insights</li>
+                            <li>No-code query building</li>
+                            <li>Clinical decision support</li>
+                            <li>Population outcome correlations</li>
+                            <li>Statistical interpretation guidance</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="section">
+                        <div class="section-title">Current Challenges</div>
+                        <ul>
+                            <li>Limited genomics knowledge</li>
+                            <li>Complex data interpretation</li>
+                            <li>Time constraints for learning</li>
+                            <li>Unclear clinical actionability</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="stakeholder-card">
+                    <div class="stakeholder-name">Academic & Industry Researchers</div>
+                    <div class="stakeholder-type">Technical Customer</div>
+                    
+                    <div class="section">
+                        <div class="section-title">Core Needs</div>
+                        <ul>
+                            <li>Advanced genomic analysis tools</li>
+                            <li>Large-scale population datasets</li>
+                            <li>Research collaboration features</li>
+                            <li>Data export capabilities</li>
+                            <li>Custom analysis workflows</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="section">
+                        <div class="section-title">Current Challenges</div>
+                        <ul>
+                            <li>Limited access to diverse datasets</li>
+                            <li>Computational resource constraints</li>
+                            <li>Complex data sharing agreements</li>
+                            <li>Publication and IP considerations</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="stakeholder-card">
+                    <div class="stakeholder-name">Internal Teams</div>
+                    <div class="stakeholder-type">Platform Consumer</div>
+                    
+                    <div class="section">
+                        <div class="section-title">Core Needs</div>
+                        <ul>
+                            <li>Shared data access patterns</li>
+                            <li>Common development tools</li>
+                            <li>Platform component reusability</li>
+                            <li>Cross-team collaboration tools</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="section">
+                        <div class="section-title">Current Challenges</div>
+                        <ul>
+                            <li>Siloed development approaches</li>
+                            <li>Limited platform standardization</li>
+                            <li>Complex integration workflows</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="stakeholder-card">
+                    <div class="stakeholder-name">Compliance</div>
+                    <div class="stakeholder-type">Internal Governance</div>
+                    
+                    <div class="section">
+                        <div class="section-title">Core Needs</div>
+                        <ul>
+                            <li>Comprehensive audit trails</li>
+                            <li>Automated access controls</li>
+                            <li>Privacy monitoring systems</li>
+                            <li>Regulatory reporting tools</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="section">
+                        <div class="section-title">Current Challenges</div>
+                        <ul>
+                            <li>Manual compliance processes</li>
+                            <li>Multi-jurisdictional requirements</li>
+                            <li>Access vs security balance</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="insights">
+                <div class="insights-title">Key Platform Tensions</div>
+                <div class="insight-grid">
+                    <div class="insight-item">
+                        <div class="insight-title">Genomics Accessibility Gap</div>
+                        <div class="insight-desc">HEOR professionals and physicians need to ask genomics questions without deep bioinformatics training - platform must translate complex data into actionable insights</div>
+                    </div>
+                    <div class="insight-item">
+                        <div class="insight-title">User Experience Over Technical Integration</div>
+                        <div class="insight-desc">Priority is simplifying data interpretation and query building for non-technical users rather than API or system integrations</div>
+                    </div>
+                    <div class="insight-item">
+                        <div class="insight-title">AI-Assisted Insight Generation</div>
+                        <div class="insight-desc">Potential for AI/ML to bridge the gap between complex genomic data and plain-language insights for clinical and economic outcomes</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="priorities">
+                <div class="priorities-title">Platform Enhancement Priorities</div>
+                <ul class="priority-list">
+                    <li class="priority-item">
+                        <span class="priority-name">No-code genetic query building tools</span>
+                        <span class="priority-impact high">High Impact</span>
+                    </li>
+                    <li class="priority-item">
+                        <span class="priority-name">Genomic insight engine (AI-powered translation)</span>
+                        <span class="priority-impact high">High Impact</span>
+                    </li>
+                    <li class="priority-item">
+                        <span class="priority-name">User-friendly result visualization and export</span>
+                        <span class="priority-impact medium">Medium Impact</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
